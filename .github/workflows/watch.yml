@@ -24,6 +24,8 @@ jobs:
           if [ -f state.json ]; then
             git config user.name "watcher"
             git config user.email "watcher@users.noreply.github.com"
+            git fetch origin "$GITHUB_REF_NAME"
+            git reset --mixed "origin/$GITHUB_REF_NAME"
             git add state.json
-            git diff --cached --quiet || (git commit -m "update dates" && git push)
+            git diff --cached --quiet || (git commit -m "update dates" && git push origin "HEAD:$GITHUB_REF_NAME")
           fi
