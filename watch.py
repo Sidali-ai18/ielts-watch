@@ -52,6 +52,7 @@ def main():
             report.append(f"{city}: الصفحة ما تحلتش")
             print(city, error)
             continue
+        print("DEBUG", city, len(text), " ".join(text.split())[:1500])
         if NONE_TEXT in text.lower():
             state[city] = []
             report.append(f"{city}: ما كاين حتى موعد")
